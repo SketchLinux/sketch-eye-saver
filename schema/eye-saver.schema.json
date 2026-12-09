@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SketchLinux/sketch-eye-saver/blob/main/schema/eye-saver.schema.json",
+  "title": "Eye saver settings",
+  "description": "Per-user settings of the Sketch eye saver, read from $XDG_CONFIG_HOME/sketch/eye-saver.json. A setting that is not in the file has its default value.",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "description": "Version of this format.",
+      "const": 1
+    },
+    "enabled": {
+      "description": "Show breaks.",
+      "type": "boolean",
+      "default": true
+    },
+    "intervalMinutes": {
+      "description": "Minutes of work between two breaks.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240,
+      "default": 20
+    },
+    "breakSeconds": {
+      "description": "Length of a break in seconds, shared between the exercises. Every third break adds 3 minutes to stand up and move.",
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 600,
+      "default": 70
+    },
+    "exercises": {
+      "description": "The exercises of a break. They always come in the order gaze, blink, far.",
+      "type": "array",
+      "items": { "enum": ["gaze", "blink", "far"] },
+      "minItems": 1,
+      "uniqueItems": true,
+      "default": ["gaze", "blink", "far"]
+    },
+    "chime": {
+      "description": "Play a sound when a break ends.",
+      "type": "boolean",
+      "default": true
+    },
+    "pauseDuringVideo": {
+      "description": "Delay a break while the focused window plays media that it reports through MPRIS, for example a video in a web browser.",
+      "type": "boolean",
+      "default": true
+    },
+    "pauseDuringFullscreen": {
+      "description": "Delay a break while the focused window fills its whole screen.",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

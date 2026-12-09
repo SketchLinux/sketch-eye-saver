@@ -12,7 +12,7 @@ PanelWindow {
     visible: Session.warning
     color: "transparent"
     anchors.top: true
-    margins.top: 24
+    margins.top: 24 // qmllint disable missing-property
     implicitWidth: label.implicitWidth + 40
     implicitHeight: label.implicitHeight + 20
     exclusionMode: ExclusionMode.Ignore

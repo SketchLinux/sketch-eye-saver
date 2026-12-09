@@ -64,7 +64,7 @@ Item {
                 PathPolyline {
                     path: {
                         let points = [Qt.point(0, ridge.height)];
-                        let k = 2 * Math.PI / root.width;
+                        let k = 2 * Math.PI / root.width; // qmllint disable unqualified
                         let shift = ridge.index * 1.9;
                         for (let x = 0; x <= ridge.width + 8; x += 8) {
                             let wave = 0.55 * Math.sin(1.3 * k * x + shift)

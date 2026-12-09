@@ -114,7 +114,7 @@ Item {
         }
 
         Text {
-            visible: Session.chime !== ""
+            visible: Session.chime
             anchors.horizontalCenter: parent.horizontalCenter
             text: "A chime plays when the break is over."
             color: "#70ffffff"

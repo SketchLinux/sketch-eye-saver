@@ -9,8 +9,10 @@ PanelWindow {
     required property var modelData
     screen: modelData
 
-    // Until the focused output is known, every screen guides.
-    readonly property bool guiding: Session.focusedOutput === "" || Session.focusedOutput === modelData.name
+    // Until the focused output is known, or when it is not a screen of this
+    // shell, every screen guides.
+    readonly property bool guiding: Session.focusedOutput === modelData.name
+        || !Quickshell.screens.some(screen => screen.name === Session.focusedOutput)
 
     visible: Session.onBreak || content.opacity > 0
     color: "transparent"
@@ -43,13 +45,28 @@ PanelWindow {
         Keys.onEscapePressed: Session.skip()
         Keys.onPressed: event => {
             if (event.key === Qt.Key_S)
-                Session.snooze();
+                Session.snooze(0);
         }
 
+        // The pointer shows only while it moves, so that it can reach Skip.
         MouseArea {
+            id: pointer
+
+            property bool moving: false
+
             anchors.fill: parent
             hoverEnabled: true
-            cursorShape: Qt.BlankCursor
+            cursorShape: moving ? Qt.ArrowCursor : Qt.BlankCursor
+            onPositionChanged: {
+                moving = true;
+                pointerRest.restart();
+            }
+
+            Timer {
+                id: pointerRest
+                interval: 2000
+                onTriggered: pointer.moving = false
+            }
         }
 
         Loader {
@@ -69,7 +86,7 @@ PanelWindow {
 
         Component {
             id: gaze
-            GazeExercise { duration: Session.gazeDuration }
+            GazeExercise { duration: Session.phase.duration }
         }
 
         Component {
@@ -92,6 +109,34 @@ PanelWindow {
             text: `Esc to skip · S to postpone ${Session.snoozeDuration / 60} min`
             color: "#50ffffff"
             font.pixelSize: 13
+        }
+
+        Rectangle {
+            anchors {
+                bottom: parent.bottom
+                right: parent.right
+                margins: 20
+            }
+            width: skipLabel.implicitWidth + 32
+            height: skipLabel.implicitHeight + 14
+            radius: height / 2
+            color: skipArea.containsMouse ? "#30ffffff" : "#14ffffff"
+
+            Text {
+                id: skipLabel
+                anchors.centerIn: parent
+                text: "Skip"
+                color: "#a0ffffff"
+                font.pixelSize: 13
+            }
+
+            MouseArea {
+                id: skipArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Session.skip()
+            }
         }
     }
 }

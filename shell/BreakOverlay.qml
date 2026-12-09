@@ -22,7 +22,7 @@ PanelWindow {
     }
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "eye-break"
+    WlrLayershell.namespace: "eye-saver"
     WlrLayershell.keyboardFocus: Session.onBreak && guiding ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     Rectangle {

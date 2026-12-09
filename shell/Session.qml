@@ -22,7 +22,7 @@ Singleton {
     property int moveDuration: 3 * 60
 
     // Sound file played when a break ends; empty disables it.
-    readonly property string chime: Quickshell.env("EYE_BREAK_CHIME") ?? ""
+    readonly property string chime: Quickshell.env("EYE_SAVER_CHIME") ?? ""
 
     property string state: "work" // "work", "break" or "paused"
     readonly property bool onBreak: state === "break"
@@ -145,7 +145,7 @@ Singleton {
     }
 
     IpcHandler {
-        target: "break"
+        target: "eyesaver"
 
         function start(): void { root.startBreak(); }
         function skip(): void { root.skip(); }

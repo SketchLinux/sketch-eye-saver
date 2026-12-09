@@ -18,7 +18,7 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     mask: Region {}
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "eye-break-warning"
+    WlrLayershell.namespace: "eye-saver-warning"
 
     Rectangle {
         anchors.fill: parent
